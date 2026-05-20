@@ -1,0 +1,50 @@
+openapi: 3.0.0
+info:
+  title: WeatherPulse API
+  version: 1.0.0
+  description: API documentation for WeatherPulse automation platform.
+servers:
+  - url: http://localhost:5000/api
+paths:
+  /weather/current:
+    get:
+      summary: Get current weather telemetry
+      responses:
+        '200':
+          description: Successful response
+  /telemetry/history:
+    get:
+      summary: Get telemetry history
+      responses:
+        '200':
+          description: Successful response
+  /devices/states:
+    get:
+      summary: Get all device states
+      responses:
+        '200':
+          description: Successful response
+  /alerts:
+    get:
+      summary: Get alerts
+      responses:
+        '200':
+          description: Successful response
+  /alerts/{id}/resolve:
+    patch:
+      summary: Mark alert as resolved
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+  /metrics:
+    get:
+      summary: Get system metrics
+      responses:
+        '200':
+          description: Successful response
